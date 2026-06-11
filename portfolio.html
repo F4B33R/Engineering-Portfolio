@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fabeer Ahmed Malik — Automotive & Motorsport Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #F7F6F3;
+    --navy:      #0D1B2A;
+    --blue:      #2563EB;
+    --blue-light:#DBEAFE;
+    --slate:     #64748B;
+    --border:    #E2E0DB;
+    --card-bg:   #FFFFFF;
+    --tag-bg:    #EFF6FF;
+    --tag-text:  #1D4ED8;
+    --red:       #DC2626;
+    --mono:      'Space Mono', monospace;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--bg);
+    color: var(--navy);
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(247,246,243,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(13,27,42,0.08); }
+
+  .nav-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .nav-name span { color: var(--blue); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--slate);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+
+  .nav-cta {
+    background: var(--blue);
+    color: #fff !important;
+    padding: 0.45rem 1.1rem;
+    border-radius: 6px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: #1D4ED8 !important; color: #fff !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 5% 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--blue);
+    letter-spacing: 0.08em;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--blue);
+  }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--blue);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--slate);
+    max-width: 480px;
+    line-height: 1.75;
+    margin-bottom: 2rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+    padding: 0.75rem 1.8rem;
+    border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--blue); transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--navy);
+    padding: 0.75rem 1.8rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--navy);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-secondary:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+
+  /* Telemetry SVG panel */
+  .hero-visual {
+    position: relative;
+  }
+  .telemetry-panel {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 28px;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(13,27,42,0.2);
+  }
+  .tele-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .tele-title {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .tele-dots {
+    display: flex;
+    gap: 6px;
+  }
+  .tele-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+  .dot-red   { background: #EF4444; }
+  .dot-amber { background: #F59E0B; }
+  .dot-green { background: #22C55E; }
+
+  .tele-svg-wrap {
+    width: 100%;
+    aspect-ratio: 16/9;
+  }
+
+  .tele-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .tele-stat {
+    text-align: center;
+  }
+  .tele-stat-val {
+    font-family: var(--mono);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .tele-stat-lbl {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .tele-stat-val.blue  { color: #60A5FA; }
+  .tele-stat-val.red   { color: #F87171; }
+  .tele-stat-val.green { color: #4ADE80; }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 100px 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--blue);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--blue);
+  }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: var(--slate);
+    font-size: 1rem;
+    max-width: 560px;
+    line-height: 1.75;
+    margin-bottom: 3rem;
+  }
+
+  /* ─── SKILLS STRIP ─── */
+  .skills-strip {
+    background: var(--navy);
+    padding: 60px 5%;
+  }
+  .skills-strip .section-inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-chip {
+    text-align: center;
+    padding: 1.4rem 1rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-chip:hover { border-color: var(--blue); transform: translateY(-3px); }
+  .skill-chip-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .skill-chip-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.2rem;
+  }
+  .skill-chip-sub {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    display: flex;
+    flex-direction: column;
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(13,27,42,0.12);
+  }
+
+  .project-card.featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+  }
+
+  .project-visual {
+    background: var(--navy);
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-visual svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0; left: 0;
+  }
+  .project-visual-icon {
+    position: relative;
+    z-index: 1;
+  }
+
+  .project-body {
+    padding: 1.6rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .project-number {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--slate);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+  .project-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    margin-bottom: 0.7rem;
+    line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 0.88rem;
+    color: var(--slate);
+    line-height: 1.7;
+    flex: 1;
+    margin-bottom: 1.2rem;
+  }
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .tag.red   { background: #FEF2F2; color: var(--red); }
+  .tag.green { background: #F0FDF4; color: #166534; }
+  .tag.amber { background: #FFFBEB; color: #92400E; }
+
+  /* ─── ABOUT / TIMELINE ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--slate);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+  .about-text p strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .about-stat {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+  }
+  .about-stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--blue);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .about-stat-lbl {
+    font-size: 0.8rem;
+    color: var(--slate);
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 6px; bottom: 6px;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transform: translateX(12px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2rem;
+    top: 5px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    border: 2px solid var(--blue);
+    z-index: 1;
+  }
+  .timeline-dot.filled {
+    background: var(--blue);
+  }
+
+  .timeline-date {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--blue);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.3rem;
+  }
+  .timeline-role {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.15rem;
+  }
+  .timeline-org {
+    font-size: 0.85rem;
+    color: var(--slate);
+    margin-bottom: 0.5rem;
+  }
+  .timeline-detail {
+    font-size: 0.85rem;
+    color: var(--slate);
+    line-height: 1.65;
+  }
+
+  /* ─── GRADES ─── */
+  .grades-table {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 1.5rem;
+  }
+  .grades-table table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .grades-table th {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-align: left;
+    padding: 0.85rem 1.2rem;
+    text-transform: uppercase;
+  }
+  .grades-table td {
+    padding: 0.75rem 1.2rem;
+    font-size: 0.88rem;
+    color: var(--navy);
+    border-bottom: 1px solid var(--border);
+  }
+  .grades-table tr:last-child td { border-bottom: none; }
+  .grades-table tr:hover td { background: #F8FAFF; }
+  .grade-a  { color: #16A34A; font-family: var(--mono); font-weight: 700; }
+  .grade-b  { color: #2563EB; font-family: var(--mono); font-weight: 700; }
+  .grade-p  { color: var(--slate); font-family: var(--mono); font-weight: 700; }
+
+  /* ─── CONTACT ─── */
+  .contact-section {
+    background: var(--navy);
+    padding: 100px 5%;
+  }
+  .contact-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .contact-inner .section-label { justify-content: center; }
+  .contact-inner .section-label::before { display: none; }
+  .contact-inner .section-title { color: #fff; }
+  .contact-inner p {
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  .contact-cards {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .contact-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 1rem 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.88rem;
+  }
+  .contact-card:hover {
+    background: rgba(37,99,235,0.2);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  .contact-card-icon { font-size: 1.1rem; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 28px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  footer p {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.04em;
+  }
+  footer a { color: rgba(255,255,255,0.3); text-decoration: none; }
+  footer a:hover { color: rgba(255,255,255,0.7); }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── DIVIDER ─── */
+  .section-divider {
+    height: 1px;
+    background: var(--border);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .hero-visual { order: -1; }
+    .about-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ─── PROGRESS BAR ─── */
+  .skill-bar-wrap { margin-top: 2rem; }
+  .skill-bar-item { margin-bottom: 1rem; }
+  .skill-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--navy);
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+  }
+  .skill-bar-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue) 0%, #60A5FA 100%);
+    border-radius: 4px;
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-name">Fabeer<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="hero-eyebrow">BEng Automotive & Motorsport Engineering</p>
+    <h1>Engineering that<br><em>moves</em> with the data.</h1>
+    <p class="hero-desc">
+      I'm Fabeer — an engineering undergraduate at the University of Huddersfield with a hands-on background spanning electrical systems, MATLAB simulation, CFD aerodynamics, and real-time F1 telemetry analysis. I don't just study motorsport engineering — I build the tools that make sense of it.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        View Projects
+      </a>
+      <a href="#contact" class="btn-secondary">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Contact Me
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="telemetry-panel">
+      <div class="tele-header">
+        <span class="tele-title">Silverstone FP2 — Speed Telemetry</span>
+        <div class="tele-dots">
+          <div class="tele-dot dot-red"></div>
+          <div class="tele-dot dot-amber"></div>
+          <div class="tele-dot dot-green"></div>
+        </div>
+      </div>
+      <div class="tele-svg-wrap">
+        <svg id="telemetry-svg" viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <!-- grid lines -->
+          <line x1="0" y1="54"  x2="480" y2="54"  stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <line x1="0" y1="108" x2="480" y2="108" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <line x1="0" y1="162" x2="480" y2="162" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <line x1="0" y1="216" x2="480" y2="216" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <line x1="96"  y1="0" x2="96"  y2="270" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <line x1="192" y1="0" x2="192" y2="270" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <line x1="288" y1="0" x2="288" y2="270" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <line x1="384" y1="0" x2="384" y2="270" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <!-- x-axis labels -->
+          <text x="0"   y="265" fill="rgba(255,255,255,0.2)" font-size="10" font-family="monospace">0</text>
+          <text x="90"  y="265" fill="rgba(255,255,255,0.2)" font-size="10" font-family="monospace">1km</text>
+          <text x="186" y="265" fill="rgba(255,255,255,0.2)" font-size="10" font-family="monospace">2km</text>
+          <text x="282" y="265" fill="rgba(255,255,255,0.2)" font-size="10" font-family="monospace">3km</text>
+          <text x="378" y="265" fill="rgba(255,255,255,0.2)" font-size="10" font-family="monospace">4km</text>
+          <!-- Norris line (blue) -->
+          <path id="norris-path" d="M0,200 C30,160 60,80 96,70 C132,60 150,130 192,120 C234,110 250,180 288,160 C326,140 350,60 384,55 C420,50 460,90 480,100"
+            fill="none" stroke="#60A5FA" stroke-width="2" stroke-dasharray="600" stroke-dashoffset="600"/>
+          <!-- Leclerc line (red) -->
+          <path id="leclerc-path" d="M0,210 C30,175 60,95 96,85 C132,75 150,145 192,133 C234,121 250,195 288,175 C326,155 350,72 384,65 C420,58 460,100 480,112"
+            fill="none" stroke="#F87171" stroke-width="2" stroke-dasharray="600" stroke-dashoffset="600"/>
+          <!-- legend -->
+          <rect x="10" y="10" width="8" height="8" rx="2" fill="#60A5FA"/>
+          <text x="22" y="18" fill="rgba(255,255,255,0.6)" font-size="9" font-family="monospace">NOR</text>
+          <rect x="60" y="10" width="8" height="8" rx="2" fill="#F87171"/>
+          <text x="72" y="18" fill="rgba(255,255,255,0.6)" font-size="9" font-family="monospace">LEC</text>
+        </svg>
+      </div>
+      <div class="tele-stats">
+        <div class="tele-stat">
+          <div class="tele-stat-val blue">1:26.4</div>
+          <div class="tele-stat-lbl">Norris Best</div>
+        </div>
+        <div class="tele-stat">
+          <div class="tele-stat-val red">1:26.7</div>
+          <div class="tele-stat-lbl">Leclerc Best</div>
+        </div>
+        <div class="tele-stat">
+          <div class="tele-stat-val green">+0.3s</div>
+          <div class="tele-stat-lbl">Gap S3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS STRIP -->
+<div class="skills-strip">
+  <div class="section-inner">
+    <div class="skill-chip">
+      <div class="skill-chip-icon">🔧</div>
+      <div class="skill-chip-name">MATLAB</div>
+      <div class="skill-chip-sub">Simulation & Analysis</div>
+    </div>
+    <div class="skill-chip">
+      <div class="skill-chip-icon">📐</div>
+      <div class="skill-chip-name">SolidWorks</div>
+      <div class="skill-chip-sub">CAD & FEA</div>
+    </div>
+    <div class="skill-chip">
+      <div class="skill-chip-icon">🔌</div>
+      <div class="skill-chip-name">Arduino</div>
+      <div class="skill-chip-sub">Embedded Systems</div>
+    </div>
+    <div class="skill-chip">
+      <div class="skill-chip-icon">🐍</div>
+      <div class="skill-chip-name">Python</div>
+      <div class="skill-chip-sub">FastF1 & Streamlit</div>
+    </div>
+    <div class="skill-chip">
+      <div class="skill-chip-icon">💨</div>
+      <div class="skill-chip-name">CFD</div>
+      <div class="skill-chip-sub">Aerodynamic Analysis</div>
+    </div>
+    <div class="skill-chip">
+      <div class="skill-chip-icon">⚡</div>
+      <div class="skill-chip-name">Electrical</div>
+      <div class="skill-chip-sub">Wiring & Circuit Design</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects" style="background: var(--bg);">
+  <div class="section-inner">
+    <p class="section-label reveal">Engineering Work</p>
+    <h2 class="section-title reveal reveal-delay-1">Projects that go beyond the brief.</h2>
+    <p class="section-sub reveal reveal-delay-2">Every project here started with a real problem. Some were set by the university, some I built entirely on my own initiative — but all of them required learning something new under pressure and delivering something that actually worked.</p>
+
+    <div class="projects-grid">
+
+      <!-- FEATURED: MATLAB -->
+      <div class="project-card featured reveal">
+        <div class="project-visual" style="background: #0D1B2A;">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#1E3A5F"/>
+                <stop offset="100%" style="stop-color:#0D1B2A"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#g1)"/>
+            <line x1="0" y1="44"  x2="400" y2="44"  stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <line x1="0" y1="88"  x2="400" y2="88"  stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <line x1="0" y1="132" x2="400" y2="132" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <line x1="0" y1="176" x2="400" y2="176" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <!-- time delta wave -->
+            <path d="M0,110 C40,70 80,50 130,80 C180,110 200,150 250,120 C300,90 330,60 400,90"
+              fill="none" stroke="#F59E0B" stroke-width="2.5" opacity="0.8"/>
+            <!-- speed profiles -->
+            <path d="M0,160 C50,120 90,60 130,55 C170,50 200,100 250,90 C300,80 340,40 400,55"
+              fill="none" stroke="#60A5FA" stroke-width="2" opacity="0.9"/>
+            <path d="M0,168 C50,130 90,72 130,67 C170,62 200,112 250,102 C300,92 340,50 400,63"
+              fill="none" stroke="#F87171" stroke-width="2" opacity="0.9"/>
+            <text x="16" y="24" fill="rgba(255,255,255,0.25)" font-size="9" font-family="monospace">SILVERSTONE FP2 — MATLAB SIM</text>
+          </svg>
+          <div class="project-visual-icon">📊</div>
+        </div>
+        <div class="project-body">
+          <p class="project-number">01 / FEATURED PROJECT</p>
+          <h3 class="project-title">MATLAB Lap Time Simulation — Norris vs Leclerc</h3>
+          <p class="project-desc">
+            Built entirely from scratch in MATLAB, this simulation reconstructs a comparative lap time analysis from the 2025 Silverstone FP2 session. The model uses synthetic telemetry to generate sector-wise speed profiles, cumulative time deltas, and acceleration gradient plots for two drivers. The approach mirrors real F1 engineering practice — identifying where time is gained or lost, braking zone behaviour, and sector-specific pace — the kind of insight that feeds directly into driver coaching and simulator briefings. What makes this project stand out isn't the charts: it's that I built the data pipeline from nothing, learning MATLAB independently to do it.
+          </p>
+          <div class="project-tags">
+            <span class="tag">MATLAB</span>
+            <span class="tag">Telemetry</span>
+            <span class="tag">Data Analysis</span>
+            <span class="tag amber">Formula 1</span>
+            <span class="tag green">Self-Directed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FastF1 -->
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-visual" style="background: #1a1a2e; min-height: 180px;">
+          <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;width:100%;height:100%">
+            <rect width="300" height="180" fill="#1a1a2e"/>
+            <rect x="20" y="30" width="60" height="12" rx="2" fill="#22C55E" opacity="0.8"/>
+            <rect x="20" y="52" width="120" height="12" rx="2" fill="#22C55E" opacity="0.6"/>
+            <rect x="20" y="74" width="90" height="12" rx="2" fill="#F59E0B" opacity="0.8"/>
+            <rect x="20" y="96" width="150" height="12" rx="2" fill="#22C55E" opacity="0.5"/>
+            <rect x="20" y="118" width="80" height="12" rx="2" fill="#F87171" opacity="0.7"/>
+            <rect x="20" y="140" width="130" height="12" rx="2" fill="#22C55E" opacity="0.6"/>
+            <text x="200" y="50"  fill="rgba(255,255,255,0.15)" font-size="9" font-family="monospace">SOFT</text>
+            <text x="200" y="72"  fill="rgba(255,255,255,0.15)" font-size="9" font-family="monospace">MED</text>
+            <text x="200" y="94"  fill="rgba(255,255,255,0.15)" font-size="9" font-family="monospace">HARD</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <p class="project-number">02 / PERSONAL PROJECT</p>
+          <h3 class="project-title">F1 Analysis Pro — Interactive Telemetry App</h3>
+          <p class="project-desc">
+            A full data analytics application built with Python, FastF1, and Streamlit. It pulls live F1 session data to visualise lap-time comparisons, tyre strategy breakdowns, telemetry channels (speed, throttle, brake, gear), pit stop analysis, and race position changes — all in a user-friendly web interface. The data export feature lets you take the raw numbers into any downstream workflow. This was a personal project built out of genuine curiosity about what engineers actually see in the data room.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">FastF1</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag green">Personal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CFD -->
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-visual" style="background: #0a1628; min-height: 180px;">
+          <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;width:100%;height:100%">
+            <rect width="300" height="180" fill="#0a1628"/>
+            <!-- streamlines left -->
+            <path d="M0,30 C60,30 80,60 100,60 C120,60 130,50 150,50 C170,50 175,55 200,55" stroke="#60A5FA" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <path d="M0,50 C60,50 80,75 100,75 C120,75 130,65 150,65 C170,65 175,70 200,70" stroke="#60A5FA" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <path d="M0,70 C60,70 80,95 100,100 C120,105 130,95 150,90 C170,85 175,88 200,88" stroke="#93C5FD" stroke-width="1.5" fill="none" opacity="0.5"/>
+            <path d="M0,90 C60,90 80,105 100,110 C120,115 130,108 150,105 C170,102 175,105 200,105" stroke="#93C5FD" stroke-width="1.5" fill="none" opacity="0.4"/>
+            <!-- wing silhouette -->
+            <path d="M100,140 L200,90 L280,80 L290,85 L210,100 L110,150 Z" fill="rgba(255,255,255,0.1)"/>
+            <!-- high speed zone -->
+            <ellipse cx="230" cy="87" rx="30" ry="12" fill="rgba(251,191,36,0.15)"/>
+            <text x="10" y="168" fill="rgba(255,255,255,0.15)" font-size="8" font-family="monospace">CFD — HORIZONTAL STREAMLINES</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <p class="project-number">03 / PERSONAL PROJECT</p>
+          <h3 class="project-title">F1 Front Wing CFD Analysis — Baseline vs Ferrari SF-24</h3>
+          <p class="project-desc">
+            Designed a simplified F1 front wing in SolidWorks and ran it through a CFD simulation, then compared the results directly against a professional Ferrari SF-24 front wing under identical flow conditions. The comparison revealed how small geometric refinements in the professional wing produced meaningful aerodynamic gains — higher airflow velocities across critical regions and more efficient pressure management. This is a study in the precision that separates a concept design from a race-winning one.
+          </p>
+          <div class="project-tags">
+            <span class="tag">SolidWorks</span>
+            <span class="tag">CFD</span>
+            <span class="tag amber">Aerodynamics</span>
+            <span class="tag green">Personal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formula Student -->
+      <div class="project-card reveal">
+        <div class="project-visual" style="background: #161616; min-height: 180px;">
+          <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;width:100%;height:100%">
+            <rect width="300" height="180" fill="#161616"/>
+            <!-- circuit diagram suggestion -->
+            <rect x="30" y="40" width="60" height="30" rx="4" fill="none" stroke="rgba(37,99,235,0.6)" stroke-width="1.5"/>
+            <rect x="30" y="90" width="60" height="30" rx="4" fill="none" stroke="rgba(37,99,235,0.6)" stroke-width="1.5"/>
+            <line x1="90"  y1="55" x2="140" y2="55" stroke="rgba(37,99,235,0.5)" stroke-width="1.5"/>
+            <line x1="140" y1="55" x2="140" y2="105" stroke="rgba(37,99,235,0.5)" stroke-width="1.5"/>
+            <line x1="90"  y1="105" x2="140" y2="105" stroke="rgba(37,99,235,0.5)" stroke-width="1.5"/>
+            <rect x="160" y="65" width="50" height="50" rx="4" fill="none" stroke="rgba(34,197,94,0.6)" stroke-width="1.5"/>
+            <line x1="140" y1="80" x2="160" y2="80" stroke="rgba(34,197,94,0.5)" stroke-width="1.5"/>
+            <line x1="140" y1="100" x2="160" y2="100" stroke="rgba(34,197,94,0.5)" stroke-width="1.5"/>
+            <!-- tire pressure indicator -->
+            <circle cx="240" cy="90" r="28" fill="none" stroke="rgba(251,191,36,0.3)" stroke-width="2"/>
+            <circle cx="240" cy="90" r="18" fill="none" stroke="rgba(251,191,36,0.5)" stroke-width="1.5"/>
+            <text x="228" y="94" fill="rgba(251,191,36,0.8)" font-size="10" font-family="monospace">PSI</text>
+            <text x="10" y="168" fill="rgba(255,255,255,0.15)" font-size="8" font-family="monospace">FORMULA STUDENT — WIRING SYSTEM</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <p class="project-number">04 / TEAM PROJECT</p>
+          <h3 class="project-title">Formula Student — Electrical Systems & Wiring</h3>
+          <p class="project-desc">
+            Joined mid-project and immediately identified that the wiring across the car was disorganised and posed reliability risks. I volunteered additional time outside scheduled sessions to strip and re-wire the entire vehicle properly. Self-taught soldering to build circuit boards on the go, and took ownership of the steering wheel wiring — integrating a tire pressure alert system using a sensor and indicator light. The outcome was a more reliable, safer car and a feature that gave the team consistent tyre data throughout every run.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Electrical Systems</span>
+            <span class="tag">Circuit Design</span>
+            <span class="tag red">Racecar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Robotic Arm -->
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-visual" style="background: #0f172a; min-height: 180px;">
+          <div class="project-visual-icon">🦾</div>
+        </div>
+        <div class="project-body">
+          <p class="project-number">05 / UNIVERSITY PROJECT</p>
+          <h3 class="project-title">MATLAB & Arduino Robotic Arm</h3>
+          <p class="project-desc">
+            First in the cohort to achieve full MATLAB–Arduino integration for a robotic arm that followed a predefined path. This was also the first time the class was introduced to MATLAB — I self-studied it outside of class time, worked through the integration logic independently, and delivered a working solution despite faulty motors supplied by the university. The hardware limitation pushed me to solve through software, which made the project more technically interesting.
+          </p>
+          <div class="project-tags">
+            <span class="tag">MATLAB</span>
+            <span class="tag">Arduino</span>
+            <span class="tag">Embedded Systems</span>
+            <span class="tag green">First in Cohort</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Water Bridge -->
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-visual" style="background: #0c1a2e; min-height: 180px;">
+          <div class="project-visual-icon">🌉</div>
+        </div>
+        <div class="project-body">
+          <p class="project-number">06 / UNIVERSITY PROJECT</p>
+          <h3 class="project-title">Automatic Water-Level Bridge</h3>
+          <p class="project-desc">
+            One of our earliest projects — no circuit diagrams were provided, and none of the team had prior electrical experience. I stepped up to lead the electrical design, reverse-engineering the system requirements and producing my own circuit schematics from scratch. The result was a working automated bridge that activated at a set water level using sensors and relays. It was a foundational moment that gave me confidence in tackling electrical systems cold.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Circuit Design</span>
+            <span class="tag">Sensors</span>
+            <span class="tag">Automation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Solar -->
+      <div class="project-card reveal">
+        <div class="project-visual" style="background: #0a1a0a; min-height: 180px;">
+          <div class="project-visual-icon">☀️</div>
+        </div>
+        <div class="project-body">
+          <p class="project-number">07 / UNIVERSITY PROJECT</p>
+          <h3 class="project-title">Solar Panel Light Tracker</h3>
+          <p class="project-desc">
+            A real-time embedded system that tracks the strongest light source and rotates the solar panel to align with it, maximising energy capture. Built in collaboration with a peer, the challenge was getting the motor control logic right — balancing sensitivity and stability so the panel didn't oscillate. We modelled it in SolidWorks, built the physical version, and programmed the Arduino control loop through iterative testing. A solid exercise in combining mechanical and electrical thinking.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Arduino</span>
+            <span class="tag">SolidWorks</span>
+            <span class="tag amber">Renewable Energy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAD Gear -->
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-visual" style="background: #1a0a0a; min-height: 180px;">
+          <div class="project-visual-icon">⚙️</div>
+        </div>
+        <div class="project-body">
+          <p class="project-number">08 / UNIVERSITY PROJECT</p>
+          <h3 class="project-title">CAD Gear Design with FEA Stress Testing</h3>
+          <p class="project-desc">
+            Produced multiple iterations of a gear design in SolidWorks, refining geometry based on structural simulation results. The FEA stress tests identified failure zones in early prototypes, which were then redesigned for greater integrity. The final design was 3D printed. This was our group's first exposure to digital prototyping and validation — and it introduced me to the iterative design loop that underpins real mechanical engineering work.
+          </p>
+          <div class="project-tags">
+            <span class="tag">SolidWorks</span>
+            <span class="tag">FEA</span>
+            <span class="tag">3D Printing</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Battery Cooling -->
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-visual" style="background: #0d1a2e; min-height: 180px;">
+          <div class="project-visual-icon">🔋</div>
+        </div>
+        <div class="project-body">
+          <p class="project-number">09 / TEAM PROJECT — CHAIR</p>
+          <h3 class="project-title">EV Battery Cooling System — Thermal Management</h3>
+          <p class="project-desc">
+            Appointed Chair of the group, I assigned roles across the team and led the design of a thermal management system for an electric vehicle battery. We researched fin geometry aerodynamics and heat transfer principles, running multiple simulation iterations to achieve a design that held the battery within the required temperature range. Overcoming issues with the simulation software required systematic debugging and persistence — skills that translate directly to real-world engineering environments.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Thermal Management</span>
+            <span class="tag">Simulation</span>
+            <span class="tag red">EV</span>
+            <span class="tag amber">Leadership</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background: #fff;">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label reveal">About Me</p>
+        <h2 class="section-title reveal reveal-delay-1">I learn by building.<br>I improve by understanding why.</h2>
+        <div class="reveal reveal-delay-2">
+          <p>I'm a second-year BEng Automotive and Motorsport Engineering student at the University of Huddersfield, predicted a 2:1. I came into the degree with a strong mathematics and physics background, but the parts of engineering that have shaped me most have been the moments where I had no prior knowledge and had to figure things out under pressure.</p>
+          <p>That's how I learned to solder, how I self-taught MATLAB in a week, how I built Python tools for F1 data analysis on my own time. I'm not waiting to be taught everything — I look at the thing I want to make and work backwards from there.</p>
+          <p>Outside of university, I work as a Customer Service Assistant at Tenpin Dewsbury — where I was awarded <strong>Employee of the Month within two months</strong> of starting. I'm one of only three staff fully trained across all operational areas, and I've been trusted to support preparations for managerial responsibilities at a new site. That balance of pressure and reliability is something I bring into engineering too.</p>
+          <p>My longer-term goal is to work in the data and performance side of motorsport engineering — the kind of role where you're reading telemetry, spotting patterns, and translating numbers into decisions the driver and team can act on in real time.</p>
+        </div>
+        <div class="about-stats reveal reveal-delay-3">
+          <div class="about-stat">
+            <div class="about-stat-num">9</div>
+            <div class="about-stat-lbl">Engineering projects completed</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">2:1</div>
+            <div class="about-stat-lbl">Predicted degree classification</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">1st</div>
+            <div class="about-stat-lbl">In cohort for MATLAB–Arduino</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">EotM</div>
+            <div class="about-stat-lbl">Employee of the Month</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="section-label reveal">Technical Proficiency</p>
+        <div class="skill-bar-wrap reveal reveal-delay-1">
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>MATLAB</span><span>85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>SolidWorks / CAD</span><span>82%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Electrical & Circuit Design</span><span>75%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Arduino / Embedded Systems</span><span>78%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="78"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Python (FastF1, Streamlit)</span><span>70%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>CFD / Aerodynamics</span><span>65%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="65"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Data Analysis & Telemetry</span><span>80%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EDUCATION & EXPERIENCE -->
+<section id="education">
+  <div class="section-inner">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;" class="about-grid">
+
+      <div>
+        <p class="section-label reveal">Academic Record</p>
+        <h2 class="section-title reveal reveal-delay-1">Education</h2>
+
+        <div class="timeline reveal reveal-delay-2">
+          <div class="timeline-item visible">
+            <div class="timeline-dot filled"></div>
+            <div class="timeline-date">2024 — Present</div>
+            <div class="timeline-role">BEng Automotive & Motorsport Engineering</div>
+            <div class="timeline-org">University of Huddersfield</div>
+            <div class="timeline-detail">Predicted 2:1. Year 1 included MATLAB (A), Mechatronics (A), Engineering Science (B). Currently in Year 2 covering Thermofluids, Dynamic Systems, Automotive Propulsion, Engineering Design, and Manufacturing.</div>
+          </div>
+          <div class="timeline-item visible">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2022 — 2024</div>
+            <div class="timeline-role">A-Levels & BTEC</div>
+            <div class="timeline-org">Huddersfield New College</div>
+            <div class="timeline-detail">Mathematics (B), Physics (C), BTEC Level 3 Sports Science (Distinction*).</div>
+          </div>
+          <div class="timeline-item visible">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2017 — 2022</div>
+            <div class="timeline-role">GCSEs</div>
+            <div class="timeline-org">Batley Grammar School</div>
+            <div class="timeline-detail">Mathematics (7), English Language (6), Physics (6), Biology (6), Chemistry (6), Business Studies (6). NCFE Level 2 Music (Distinction), Level 2 PE (Distinction*).</div>
+          </div>
+        </div>
+
+        <div class="grades-table reveal">
+          <table>
+            <thead>
+              <tr><th>Module</th><th>Year</th><th>Grade</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Professional Dev. & MATLAB</td><td>1</td><td class="grade-a">A</td></tr>
+              <tr><td>Mechatronics</td><td>1</td><td class="grade-a">A</td></tr>
+              <tr><td>Engineering Science</td><td>1</td><td class="grade-b">B</td></tr>
+              <tr><td>Engineering Communication & CAD</td><td>1</td><td class="grade-p">Pass</td></tr>
+              <tr><td>Mathematics</td><td>1</td><td class="grade-p">Pass</td></tr>
+              <tr><td>Manufacturing & Diagnostics</td><td>1</td><td class="grade-p">Pass</td></tr>
+              <tr><td>Thermofluids</td><td>2</td><td style="color:var(--slate);font-family:var(--mono);font-size:0.8rem">In progress</td></tr>
+              <tr><td>Dynamic Systems</td><td>2</td><td style="color:var(--slate);font-family:var(--mono);font-size:0.8rem">In progress</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <p class="section-label reveal">Career & Work</p>
+        <h2 class="section-title reveal reveal-delay-1">Experience</h2>
+
+        <div class="timeline reveal reveal-delay-2">
+          <div class="timeline-item visible">
+            <div class="timeline-dot filled"></div>
+            <div class="timeline-date">Feb 2024 — Present</div>
+            <div class="timeline-role">Customer Service Assistant <span style="color:var(--blue)">★ EotM</span></div>
+            <div class="timeline-org">Tenpin Dewsbury</div>
+            <div class="timeline-detail">Awarded Employee of the Month within two months of starting. One of three staff fully trained across all operational areas through self-initiative. Trusted to support preparations for managerial responsibilities at a new site while managing full-time university studies simultaneously. Demonstrates the time management and reliability I bring to engineering work.</div>
+          </div>
+          <div class="timeline-item visible">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2024 — Present</div>
+            <div class="timeline-role">Formula Student — Electrical Team</div>
+            <div class="timeline-org">University of Huddersfield Racing</div>
+            <div class="timeline-detail">Volunteered additional time outside sessions to re-wire the full car. Designed and implemented tyre pressure alert system on the steering wheel. Cross-collaborated with the aerodynamics team on rear wing electrical integration.</div>
+          </div>
+          <div class="timeline-item visible">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">Ongoing</div>
+            <div class="timeline-role">Motorsport Practical (Informal)</div>
+            <div class="timeline-org">Personal / Road Car</div>
+            <div class="timeline-detail">Hands-on vehicle maintenance including wheel removal, braking components, and intake-related parts. Applying motorsport-style systematic diagnostics and attention to detail in a real-world setting.</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem;" class="reveal">
+          <p class="section-label">Languages</p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.6rem;">
+            <span class="tag green">English — Fluent</span>
+            <span class="tag">Urdu — Fluent</span>
+            <span class="tag amber">Punjabi — Conversational</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem;" class="reveal reveal-delay-1">
+          <p class="section-label">Interests</p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.6rem;">
+            <span class="tag">Formula 1</span>
+            <span class="tag">Le Mans</span>
+            <span class="tag">Sim Racing</span>
+            <span class="tag">Vehicle Maintenance</span>
+            <span class="tag">Data Engineering</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <p class="section-label" style="color:rgba(96,165,250,0.8)">Get in Touch</p>
+    <h2 class="section-title">Open to placement opportunities.</h2>
+    <p>I'm actively looking for a placement year in automotive or motorsport engineering — ideally in a data, performance, or systems role. If you're working on something where analytical thinking and hands-on delivery matter, I'd genuinely like to hear about it.</p>
+    <div class="contact-cards">
+      <a href="mailto:fabeerahmed0@gmail.com" class="contact-card">
+        <span class="contact-card-icon">✉️</span>
+        fabeerahmed0@gmail.com
+      </a>
+      <a href="tel:07833642915" class="contact-card">
+        <span class="contact-card-icon">📱</span>
+        07833 642915
+      </a>
+      <a href="#" class="contact-card">
+        <span class="contact-card-icon">📍</span>
+        Huddersfield, UK — Willing to Relocate
+      </a>
+    </div>
+    <a href="mailto:fabeerahmed0@gmail.com" class="btn-primary" style="margin: 0 auto; display: inline-flex;">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      Send an Email
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Fabeer Ahmed Malik — BEng Automotive & Motorsport Engineering</p>
+  <p>University of Huddersfield · <a href="mailto:fabeerahmed0@gmail.com">fabeerahmed0@gmail.com</a> · 07833 642915</p>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Telemetry line draw animation
+  function animateTelemetry() {
+    const norris  = document.getElementById('norris-path');
+    const leclerc = document.getElementById('leclerc-path');
+    if (!norris || !leclerc) return;
+    let progress = 0;
+    const duration = 2000;
+    const start = performance.now();
+    function step(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const offset = 600 * (1 - ease);
+      norris.style.strokeDashoffset  = offset;
+      leclerc.style.strokeDashoffset = offset + 40;
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  setTimeout(animateTelemetry, 600);
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // Timeline items
+  const timelineItems = document.querySelectorAll('.timeline-item');
+  const timelineObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  timelineItems.forEach(el => timelineObs.observe(el));
+
+  // Skill bars
+  const barFills = document.querySelectorAll('.skill-bar-fill');
+  const barObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const w = e.target.getAttribute('data-width');
+        e.target.style.width = w + '%';
+        barObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  barFills.forEach(el => barObs.observe(el));
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
